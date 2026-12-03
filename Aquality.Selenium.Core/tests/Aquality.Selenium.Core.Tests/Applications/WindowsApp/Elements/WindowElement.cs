@@ -8,6 +8,7 @@ using Aquality.Selenium.Core.Visualization;
 using Aquality.Selenium.Core.Waitings;
 using Microsoft.Extensions.DependencyInjection;
 using OpenQA.Selenium;
+using OpenQA.Selenium.Appium;
 
 namespace Aquality.Selenium.Core.Tests.Applications.WindowsApp.Elements
 {
@@ -34,5 +35,14 @@ namespace Aquality.Selenium.Core.Tests.Applications.WindowsApp.Elements
         protected override ILocalizedLogger LocalizedLogger => AqualityServices.ServiceProvider.GetRequiredService<ILocalizedLogger>();
 
         protected override ILocalizationManager LocalizationManager => AqualityServices.ServiceProvider.GetRequiredService<ILocalizationManager>();
+
+        public override string GetAttribute(string attr)
+        {
+            LogElementAction("loc.el.getattr", attr);
+            var value = DoWithRetry(() => (GetElement() as AppiumElement).GetProperty(attr));
+            LogElementAction("loc.el.attr.value", attr, value);
+
+            return value;
+        }
     }
 }
