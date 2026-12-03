@@ -108,7 +108,7 @@ namespace Aquality.Selenium.Core.Elements
             return Factory.FindChildElements(this, childLocator, name, supplier, expectedCount, state);
         }
 
-        public string GetAttribute(string attr)
+        public virtual string GetAttribute(string attr)
         {
             LogElementAction("loc.el.getattr", attr);
             var value = DoWithRetry(() => GetElement().GetAttribute(attr));

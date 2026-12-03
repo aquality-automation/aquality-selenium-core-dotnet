@@ -49,36 +49,37 @@ stages:
     variables:
       isRemote: true
     steps:
-    - task: NodeTool@0
+    - task: UseNode@1
       displayName: 'Install Node.js'
       inputs:
-        versionSpec: '26.x'
+        versionSource: 'spec'
+        version: '26.x'
 
     - task: CmdLine@2
-      displayName: 'Install Appium v4 (beta)'
+      displayName: 'Install Appium v4'
       inputs:
         script: |
             echo "Installing Appium"
-            npm install -g appium@beta
+            npm install -g appium@latest
             appium --version
             echo "Appium installed"
 
     - task: CmdLine@2
-      displayName: 'Install Appium Windows Driver (wincore)'
+      displayName: 'Install Appium Wincore Driver'
       inputs:
         script: |
-          echo "Installing Appium Windows Driver"
+          echo "Installing Appium Wincore Driver"
           appium driver install --source=npm appium-wincore-driver
           appium driver list
-          echo "Appium Windows Driver installed"
+          echo "Appium Wincore Driver installed"
 
     - task: CmdLine@2
-      displayName: 'Install and Run Appium doctor'
+      displayName: 'Run Appium doctor'
       inputs:
         script: |
           echo "Running Appium doctor"
           appium driver doctor wincore
-          echo "Appium doctor installed and executed"
+          echo "Appium doctor executed"
 
     - task: CmdLine@2
       displayName: 'Start Appium server'

@@ -1,9 +1,10 @@
-﻿using System;
-using Aquality.Selenium.Core.Applications;
+﻿using Aquality.Selenium.Core.Applications;
 using Aquality.Selenium.Core.Configurations;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Appium;
+using OpenQA.Selenium.Appium.Enums;
 using OpenQA.Selenium.Appium.Windows;
+using System;
 
 namespace Aquality.Selenium.Core.Tests.Applications.WindowsApp
 {
@@ -16,10 +17,10 @@ namespace Aquality.Selenium.Core.Tests.Applications.WindowsApp
         {
             var options = appiumOptions ?? new AppiumOptions();
             options.App = application;
-            options.AutomationName = "Wincore";
+            options.AutomationName = AutomationName.Wincore;
             lazyDriver = new Lazy<WebDriver>(() =>
             {
-                var value = new WindowsDriver(driverServer, options, timeoutConfiguration.Command);
+                var value = new WincoreDriver(driverServer, options, timeoutConfiguration.Command);
                 value.Manage().Timeouts().ImplicitWait = timeoutConfiguration.Implicit;
                 return value;
             });

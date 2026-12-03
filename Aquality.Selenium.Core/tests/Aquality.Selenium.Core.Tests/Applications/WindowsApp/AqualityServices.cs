@@ -32,7 +32,7 @@ namespace Aquality.Selenium.Core.Tests.Applications.WindowsApp
                 driverService.Start();
                 driverServer = driverService.ServiceUrl;
                 options.PlatformVersion = "11";
-                options.PlatformName = "Wincore";
+                options.PlatformName = "Windows";
                 options.DeviceName = "WindowsPC";
             }
             else
